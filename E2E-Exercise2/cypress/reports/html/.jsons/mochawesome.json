@@ -1,0 +1,115 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2025-10-27T05:16:14.554Z",
+    "end": "2025-10-27T05:16:23.585Z",
+    "duration": 9031,
+    "testsRegistered": 1,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "6f38865e-dbc8-4f76-a6b6-c2cd1b57f814",
+      "title": "",
+      "fullFile": "E2E-Exercise2/cypress/e2e/purchase_flow.cy.js",
+      "file": "E2E-Exercise2/cypress/e2e/purchase_flow.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "32119501-bdcb-4bdf-a8db-2a2f64118775",
+          "title": "Purchase Flow E2E Test",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should complete the full purchase flow",
+              "fullTitle": "Purchase Flow E2E Test should complete the full purchase flow",
+              "timedOut": null,
+              "duration": 8994,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": "{\n  \"title\": \"cypress-mochawesome-reporter-screenshots\",\n  \"value\": [\n    [\n      \"/purchase_flow.cy.js/Purchase Flow E2E Test -- should complete the full purchase flow (failed).png\"\n    ]\n  ]\n}",
+              "code": "// Visit the login page - Visitar la página de login\ncy.visit('/');\n// Login - Iniciar sesión\ncy.get('[data-test=\"username\"]').type('standard_user');\ncy.get('[data-test=\"password\"]').type('secret_sauce');\ncy.get('[data-test=\"login-button\"]').click();\n// Add two products to cart - Agregar dos productos al carrito\ncy.get('[data-test=\"add-to-cart-sauce-labs-backpack\"]').click();\ncy.get('[data-test=\"add-to-cart-sauce-labs-bike-light\"]').click();\n// View cart - Ver el carrito\ncy.get('.shopping_cart_link').click();\n// Proceed to checkout - Proceder al checkout\ncy.get('[data-test=\"checkout\"]').click();\n// Fill checkout form - Llenar el formulario de checkout\ncy.get('[data-test=\"firstName\"]').type('John');\ncy.get('[data-test=\"lastName\"]').type('Doe');\ncy.get('[data-test=\"postalCode\"]').type('12345');\ncy.get('[data-test=\"continue\"]').click();\n// Finish purchase - Finalizar la compra\ncy.get('[data-test=\"finish\"]').click();\n// Wait for page to load - Esperar a que cargue la página\ncy.wait(2000);\n// Verify we are on the complete page - Verificar que estamos en la página completa\ncy.url().should('include', '/checkout-complete.html');\n// Verify confirmation - Verificar confirmación\ncy.get('.complete-header').should('have.text', 'THANK YOU FOR YOUR ORDER');",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: expected '<h2.complete-header>' to have text 'THANK YOU FOR YOUR ORDER', but the text was 'Thank you for your order!'",
+                "estack": "AssertionError: Timed out retrying after 4000ms: expected '<h2.complete-header>' to have text 'THANK YOU FOR YOUR ORDER', but the text was 'Thank you for your order!'\n    at Context.eval (webpack://qa-challenge/./E2E-Exercise2/cypress/e2e/purchase_flow.cy.js:37:31)",
+                "diff": "- 'Thank you for your order!'\n+ 'THANK YOU FOR YOUR ORDER'\n"
+              },
+              "uuid": "c0c10ae7-0482-4025-a09f-6466dac486bb",
+              "parentUUID": "32119501-bdcb-4bdf-a8db-2a2f64118775",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "c0c10ae7-0482-4025-a09f-6466dac486bb"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 8994,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "E2E-Exercise2/cypress/reports/html/.jsons",
+        "charts": true,
+        "reportPageTitle": "QA Challenge - Purchase Flow Report",
+        "embeddedScreenshots": true,
+        "inlineAssets": true,
+        "saveAllAttempts": false,
+        "html": false,
+        "json": true,
+        "saveHtml": true,
+        "overwrite": false
+      },
+      "version": "6.3.0"
+    }
+  }
+}

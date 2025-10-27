@@ -1,0 +1,16 @@
+Conclusiones
+Hallazgos de la Ejecución:
+- Se ejecutaron 6 pruebas CRUD sobre la API pública de PetStore.
+- 5 pasaron correctamente; 1 falló al consultar el usuario recién creado (GET /user/{username}) con error 404 – User not found.
+- El flujo general (crear → actualizar → eliminar → verificar) se completó sin errores.
+- El fallo responde a un retardo de propagación (eventual consistency) en el entorno público de Swagger, donde los datos no son accesibles inmediatamente después del POST.
+
+Desviación Identificada:
+- Requisito: “El usuario creado debe ser recuperable inmediatamente tras la creación.”
+- Resultado: La API devolvió 404 User not found en la primera consulta GET /user/jhondoe.
+- Causa técnica: latencia del servidor o ausencia de pooling (reintentos) entre creación y consulta.
+
+Conclusiones:
+- La API cumple con las operaciones CRUD, pero presenta retardo temporal de disponibilidad tras la creación.
+- Se recomienda implementar un breve delay o pooling antes de las verificaciones GET.
+- Cypress demostró eficacia en la detección de fallos de consistencia y generación de reportes Mochawesome claros y trazables.

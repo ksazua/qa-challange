@@ -1,0 +1,21 @@
+Conclusiones 
+Hallazgos de la Ejecución:
+- La prueba E2E se ejecutó correctamente hasta el paso de verificación de confirmación.
+- El flujo de compra funciona: login, agregar productos, ver carrito, checkout y finalizar compra.
+- La captura de pantalla en cypress/screenshots/purchase_flow.cy.js muestra que la página de confirmación carga correctamente.
+- Sin embargo, el mensaje de confirmación no coincide con el requisito especificado.
+
+Desviación Identificada:
+- Requisito: "THANK YOU FOR YOUR ORDER"
+- Implementación actual: "Thank you for your order!"
+- Esta inconsistencia queda evidenciada en la falla de la prueba y en la captura de pantalla.
+
+Reportes Generados:
+- Reporte HTML: cypress/reports/html/mochawesome.html (abrir en navegador para vista detallada con capturas embebidas)
+- Reporte JSON: cypress/reports/html/.jsons/mochawesome.json
+- Capturas de pantalla: cypress/screenshots/
+
+Conclusiones:
+- El sistema funciona funcionalmente, pero presenta una desviación en el texto de confirmación.
+- La automatización con Cypress permite detectar estas diferencias de manera eficiente.
+- Se recomienda alinear la implementación con los requisitos especificados.

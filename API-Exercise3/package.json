@@ -1,0 +1,12 @@
+{
+  "name": "api-exercise3",
+  "version": "1.0.0",
+  "description": "API Testing for PetStore",
+  "scripts": {
+    "test": "cypress run --config-file cypress.config.js"
+  },
+  "devDependencies": {
+    "cypress": "^15.5.0",
+    "cypress-mochawesome-reporter": "^3.8.4"
+  }
+}
